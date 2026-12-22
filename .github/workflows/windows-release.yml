@@ -32,6 +32,18 @@ jobs:
         with:
           tool: tauri-cli
 
+      - name: Tesseract 5 kur
+        shell: pwsh
+        run: |
+          choco install tesseract --yes --no-progress
+          $tesseractDir = "C:\Program Files\Tesseract-OCR"
+          $tesseract = Join-Path $tesseractDir "tesseract.exe"
+          if (-not (Test-Path $tesseract)) {
+            throw "Tesseract kurulumu beklenen konumda bulunamadı: $tesseract"
+          }
+          Add-Content -Path $env:GITHUB_PATH -Value $tesseractDir
+          & $tesseract --version
+
       - name: Ön yüz bağımlılıkları ve testler
         run: |
           npm ci
