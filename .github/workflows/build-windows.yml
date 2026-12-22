@@ -1,0 +1,68 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Rust kur
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust derleme önbelleği
+        uses: Swatinem/rust-cache@v2
+
+      - name: Frontend bağımlılıklarını yükle
+        run: npm ci
+
+      - name: Tauri Windows uygulamasını derle
+        run: npx tauri build
+
+      - name: Taşınabilir (Portable) paketi hazırla
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-portable | Out-Null
+
+          $releaseDir = if (Test-Path "target/release") { "target/release" } else { "src-tauri/target/release" }
+
+          Get-ChildItem -Path $releaseDir -Filter "*.exe" -File | Copy-Item -Destination dist-portable
+          Get-ChildItem -Path $releaseDir -Filter "*.dll" -File | Copy-Item -Destination dist-portable
+
+          if (Test-Path "resources") {
+            Copy-Item -Path "resources" -Destination "dist-portable/resources" -Recurse -Force
+          }
+
+          Write-Host "Hazırlanan dosyalar:"
+          Get-ChildItem -Path dist-portable
+
+      - name: Taşınabilir (Portable) EXE paketini yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: odak-windows-portable
+          path: dist-portable/
+          if-no-files-found: error
+
+      - name: Windows kurulum dosyalarını (NSIS / MSI) yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: odak-windows-installer
+          path: |
+            target/release/bundle/nsis/*.exe
+            target/release/bundle/msi/*.msi
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: warn
