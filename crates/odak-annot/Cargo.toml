@@ -1,0 +1,20 @@
+[package]
+name = "odak-annot"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "PDF açıklamaları, ölçümler, Türkçe dinamik damgalar, dosya ekleri, belge karşılaştırma, XFDF ve yorum özeti motoru"
+
+[dependencies]
+odak-core = { path = "../odak-core" }
+odak-fonts = { path = "../odak-fonts" }
+odak-render = { path = "../odak-render" }
+odak-tr-locale = { path = "../odak-tr-locale" }
+lopdf = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+image = { workspace = true }
+flate2 = { workspace = true }

@@ -1,0 +1,23 @@
+[package]
+name = "odak-forms"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Çevrimdışı etkileşimli PDF form oluşturucu, alan algılayıcı, korumalı JS hesaplama/doğrulama/görünürlük motoru ve FDF/XFDF/XML/CSV/XLSX veri yönetimi"
+
+[dependencies]
+odak-core = { path = "../odak-core" }
+odak-fonts = { path = "../odak-fonts" }
+odak-render = { path = "../odak-render" }
+odak-stream-editor = { path = "../odak-stream-editor" }
+odak-convert-ocr = { path = "../odak-convert-ocr" }
+odak-tr-locale = { path = "../odak-tr-locale" }
+chrono = { workspace = true }
+flate2 = { workspace = true }
+lopdf = { workspace = true }
+regex = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }

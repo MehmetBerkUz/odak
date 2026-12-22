@@ -1,0 +1,25 @@
+[package]
+name = "odak-accessibility"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "PDF/UA yapı etiketleme (/StructTreeRoot), Türkçe/İngilizce okuma sırası ve cümle çıkarma ile çevrimdışı erişilebilirlik uyumluluk denetleyicisi"
+
+[dependencies]
+odak-core = { path = "../odak-core" }
+odak-render = { path = "../odak-render" }
+odak-stream-editor = { path = "../odak-stream-editor" }
+odak-forms = { path = "../odak-forms" }
+odak-tr-locale = { path = "../odak-tr-locale" }
+odak-convert-ocr = { path = "../odak-convert-ocr" }
+chrono = { workspace = true }
+lopdf = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+odak-fonts = { path = "../odak-fonts" }
+odak-platform-win = { path = "../odak-platform-win" }

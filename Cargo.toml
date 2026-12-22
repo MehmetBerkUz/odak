@@ -1,0 +1,48 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/odak-tr-locale",
+    "crates/odak-core",
+    "crates/odak-render",
+    "crates/odak-fonts",
+    "crates/odak-stream-editor",
+    "crates/odak-platform-win",
+    "crates/odak-pages",
+    "crates/odak-annot",
+    "crates/odak-convert-ocr",
+    "crates/odak-optimize-preflight",
+    "crates/odak-forms",
+    "crates/odak-accessibility",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+authors = ["OdakPDF"]
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.29", features = ["v4", "serde"] }
+rayon = "1.12"
+unicode-normalization = "0.1"
+icu_casemap = "2.4"
+icu_locale_core = "2.4"
+regex = "1.13"
+regex-syntax = "0.8"
+rusqlite = { version = "0.44", features = ["bundled-full"] }
+lopdf = { version = "0.48", features = ["embed_image", "serde"] }
+memmap2 = "0.9"
+flate2 = "1.1"
+hayro = "0.10"
+pdfium-render = { version = "0.9", features = ["pdfium_latest", "image_025", "thread_safe"] }
+image = "0.25"
+moxcms = "0.8"
+base64 = "0.22"
+rustybuzz = "0.20"
+ttf-parser = "0.25"
+subsetter = { version = "0.2", default-features = false }

@@ -1,0 +1,21 @@
+[package]
+name = "odak-optimize-preflight"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Çevrimdışı PDF sıkıştırma, düzleştirme (flattening), ICC renk dönüşümü, PDF/A, PDF/X ve Ön Kontrol (Preflight) motoru"
+
+[dependencies]
+odak-core = { path = "../odak-core" }
+odak-fonts = { path = "../odak-fonts" }
+odak-tr-locale = { path = "../odak-tr-locale" }
+chrono = { workspace = true }
+flate2 = { workspace = true }
+image = { workspace = true }
+lopdf = { workspace = true }
+moxcms = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+ttf-parser = { workspace = true }
+uuid = { workspace = true }

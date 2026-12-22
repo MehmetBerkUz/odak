@@ -1,0 +1,7 @@
+/target
+src-tauri/target
+/node_modules
+/dist
+*.odak-tmp
+.vscode
+.DS_Store

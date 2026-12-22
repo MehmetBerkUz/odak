@@ -1,0 +1,21 @@
+[package]
+name = "odak-stream-editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "PDF içerik akışı AST cerrahisi, paragraf yeniden akışı, bağlı metin blokları, görsel/vektör/köprü/multimedya düzenleyici"
+
+[dependencies]
+odak-core = { path = "../odak-core" }
+odak-tr-locale = { path = "../odak-tr-locale" }
+odak-fonts = { path = "../odak-fonts" }
+odak-render = { path = "../odak-render" }
+lopdf = { workspace = true }
+image = { workspace = true }
+flate2 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }

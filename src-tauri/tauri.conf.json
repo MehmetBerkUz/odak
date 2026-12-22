@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "OdakPDF",
+  "version": "0.1.0",
+  "identifier": "com.odakpdf.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "OdakPDF — Yerel PDF Görüntüleyici ve Düzenleyici",
+        "width": 1366,
+        "height": 860,
+        "minWidth": 960,
+        "minHeight": 620
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: asset: http://asset.localhost https://asset.localhost pdf-tile: http://pdf-tile.localhost https://pdf-tile.localhost; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "publisher": "OdakPDF",
+    "category": "Productivity",
+    "shortDescription": "%100 Çevrimdışı Türkçe PDF Görüntüleyici ve Düzenleyici",
+    "longDescription": "Kişisel kullanım için %100 yerel ve çevrimdışı çalışan, Türkçe/İngilizce Unicode destekli PDF görüntüleme, düzenleme, OCR, dönüştürme, form, PDF/A, PDF/X ve PDF/UA uygulaması.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["pdf"],
+        "name": "PDF Belgesi",
+        "description": "Taşınabilir Belge Biçimi (PDF)",
+        "mimeType": "application/pdf",
+        "role": "Editor"
+      }
+    ],
+    "resources": {
+      "../resources/fonts/*": "resources/fonts/",
+      "../resources/icc/*": "resources/icc/",
+      "../resources/tessdata/*": "resources/tessdata/",
+      "../resources/MANIFEST.txt": "resources/MANIFEST.txt"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "skip"
+      },
+      "nsis": {
+        "languages": ["Turkish"],
+        "displayLanguageSelector": false,
+        "installMode": "currentUser"
+      },
+      "wix": {
+        "language": "tr-TR"
+      }
+    }
+  }
+}

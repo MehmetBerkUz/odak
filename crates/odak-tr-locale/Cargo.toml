@@ -1,0 +1,18 @@
+[package]
+name = "odak-tr-locale"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Türkçe dil kuralları (i/İ, ı/I), NFC normalizasyon, Türkçe regex ve yerel SQLite FTS5 klasör dizinleyici"
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }
+unicode-normalization = { workspace = true }
+icu_casemap = { workspace = true }
+icu_locale_core = { workspace = true }
+regex = { workspace = true }
+regex-syntax = { workspace = true }
+rusqlite = { workspace = true }

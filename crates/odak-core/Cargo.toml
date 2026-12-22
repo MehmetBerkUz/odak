@@ -1,0 +1,21 @@
+[package]
+name = "odak-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Bellek eşlemeli PDF nesne grafiği, Undo/Redo, atomik kayıt, Türkçe yer imleri ve OCG katman yöneticisi"
+
+[dependencies]
+odak-tr-locale = { path = "../odak-tr-locale" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+lopdf = { workspace = true }
+memmap2 = { workspace = true }
+flate2 = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem", "Win32_Foundation"] }

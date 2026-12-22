@@ -1,0 +1,19 @@
+OdakPDF Offline Bundled Assets Manifest
+=====================================
+
+All assets in this directory are bundled for 100% offline local execution with zero runtime downloads.
+
+1. Fonts (`resources/fonts/`)
+   - Files: LiberationSans-*.ttf, LiberationSerif-*.ttf, LiberationMono-*.ttf (12 TrueType fonts)
+   - Coverage: Full Latin Extended-A/B & Turkish glyphs (ç, Ç, ğ, Ğ, ı, İ, ö, Ö, ş, Ş, ü, Ü)
+   - Source: Liberation Fonts 2.x (`/usr/share/fonts/truetype/liberation/`)
+   - License: SIL Open Font License 1.1 (OFL-1.1)
+
+2. Offline OCR Language Data (`resources/tessdata/`)
+   - Files: `tur.traineddata` (Turkish), `eng.traineddata` (English)
+   - Source: Tesseract OCR 5 LSTM language models (`tesseract-ocr-tur`, `tesseract-ocr-eng`)
+   - License: Apache License 2.0
+
+3. ICC Color Profiles (`resources/icc/`)
+   - `sRGB.icc`: Standard sRGB IEC61966-2.1 color profile (`icc-profiles-free` / zlib-like permissive license)
+   - `CMYK_Coated.icc`: Standard CMYK coated offset color profile from Ghostscript `libgs-common` (`default_cmyk.icc`, Artifex / AGPL or Apache/Public domain profile data; check distribution packaging terms if redistributed)

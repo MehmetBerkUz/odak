@@ -1,0 +1,36 @@
+[package]
+name = "odak-pdf-tauri"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "OdakPDF masaüstü kabuğu (Tauri v2)"
+
+[lib]
+name = "odak_pdf_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+odak-accessibility = { path = "../crates/odak-accessibility" }
+odak-annot = { path = "../crates/odak-annot" }
+odak-convert-ocr = { path = "../crates/odak-convert-ocr" }
+odak-optimize-preflight = { path = "../crates/odak-optimize-preflight" }
+odak-core = { path = "../crates/odak-core" }
+odak-fonts = { path = "../crates/odak-fonts" }
+odak-forms = { path = "../crates/odak-forms" }
+odak-pages = { path = "../crates/odak-pages" }
+odak-platform-win = { path = "../crates/odak-platform-win" }
+odak-render = { path = "../crates/odak-render" }
+odak-stream-editor = { path = "../crates/odak-stream-editor" }
+odak-tr-locale = { path = "../crates/odak-tr-locale" }
+tauri = "2.13"
+tauri-plugin-dialog = "2.9"
+base64 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+uuid = { workspace = true }

@@ -1,0 +1,21 @@
+[package]
+name = "odak-fonts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Türkçe OpenType şekillendirme (HarfBuzz TRK) ve Identity-H Unicode yazıtipi alt-kümeleme motoru"
+
+[dependencies]
+odak-core = { path = "../odak-core" }
+odak-tr-locale = { path = "../odak-tr-locale" }
+lopdf = { workspace = true }
+rustybuzz = { workspace = true }
+ttf-parser = { workspace = true }
+subsetter = { workspace = true }
+flate2 = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+odak-render = { path = "../odak-render" }

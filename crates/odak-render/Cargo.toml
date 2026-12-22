@@ -1,0 +1,22 @@
+[package]
+name = "odak-render"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "PDFium / Hayro karo çizim motoru, OCG katman süzgeci, Türkçe metin/bbox çıkarımı, yeniden akış ve klasör dizinleyici"
+
+[dependencies]
+odak-core = { path = "../odak-core" }
+odak-tr-locale = { path = "../odak-tr-locale" }
+lopdf = { workspace = true }
+hayro = { workspace = true }
+pdfium-render = { workspace = true }
+image = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+uuid = { workspace = true }

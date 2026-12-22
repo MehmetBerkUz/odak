@@ -1,0 +1,24 @@
+[package]
+name = "odak-convert-ocr"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Çevrimdışı çift yönlü Office (DOCX/XLSX/PPTX), HTML, görsel (çok sayfalı TIFF dahil) dönüştürme ve Türkçe/İngilizce Tesseract 5 OCR motoru"
+
+[dependencies]
+odak-core = { path = "../odak-core" }
+odak-fonts = { path = "../odak-fonts" }
+odak-pages = { path = "../odak-pages" }
+odak-render = { path = "../odak-render" }
+odak-stream-editor = { path = "../odak-stream-editor" }
+odak-tr-locale = { path = "../odak-tr-locale" }
+base64 = { workspace = true }
+chrono = { workspace = true }
+flate2 = { workspace = true }
+image = { workspace = true }
+lopdf = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }

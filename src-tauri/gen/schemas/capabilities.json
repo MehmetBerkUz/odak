@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"OdakPDF yalnızca yerel dosya ve pencere yetkileri (ağ erişimi kapalı)","local":true,"windows":["main"],"permissions":["core:default","dialog:default"]}}

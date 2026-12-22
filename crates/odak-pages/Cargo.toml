@@ -1,0 +1,23 @@
+[package]
+name = "odak-pages"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+odak-core = { path = "../odak-core" }
+odak-fonts = { path = "../odak-fonts" }
+odak-tr-locale = { path = "../odak-tr-locale" }
+odak-platform-win = { path = "../odak-platform-win" }
+lopdf = { workspace = true }
+image = { workspace = true }
+flate2 = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+odak-render = { path = "../odak-render" }
+tempfile = "3"
